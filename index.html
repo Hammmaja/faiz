@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promosi Super Hemat - Diskon 50% Hari Ini!</title>
+    <meta name="description" content="Dapatkan diskon spesial hingga 50% untuk semua produk kami. Penawaran terbatas, hanya hari ini!">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">PROMO<span>KU</span></div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>DISKON GILA-GILAAN 50%</h1>
+            <h2>Hanya Hari Ini!</h2>
+            <p>Penawaran spesial terbatas ini, sepatu keren, harga Jangan sampai kelewatan kesempatan emas ini!</p>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown" id="countdown">
+                <span id="days">00</span> Hari  
+                <span id="hours">00</span> Jam  
+                <span id="minutes">00</span> Menit  
+                <span id="seconds">00</span> Detik
+            </div>
+
+            <a href="#beli" class="btn">BELI SEKARANG</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>Kenapa Harus Ikutan Promo Ini?</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Harga Termurah</h3>
+                    <p>Dapatkan diskon hingga 50% + cashback tambahan untuk pembelian hari ini.</p>
+                </div>
+                <div class="card">
+                    <h3>Gratis Ongkir</h3>
+                    <p>Pengiriman gratis ke seluruh Indonesia tanpa minimum pembelian.</p>
+                </div>
+                <div class="card">
+                    <h3>Bonus Spesial</h3>
+                    <p>Setiap pembeli hari ini mendapatkan voucher belanja Rp200.000 gratis!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 PROMOKU - Penawaran terbatas. Jangan sampai ketinggalan!</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Countdown (24 jam dari sekarang) -->
+    <script>
+        const deadline = new Date().getTime() + (24 * 60 * 60 * 1000);
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = deadline - now;
+
+            const days    = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours   = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText    = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText   = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                document.getElementById("countdown").innerHTML = 
+                    "<span style='color:#ff0066; font-size: 2.5rem;'>WAKTU HABIS!</span>";
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
